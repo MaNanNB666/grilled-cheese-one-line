@@ -1,17 +1,18 @@
-"""Grilled-cheese entry: print it, then mirror to /output."""
-import os
+"""One-line grilled cheese: mayo crust, two cheeses, low and lidded."""
 
-TEXT = "Mayo outside, cheddar+Gruyère+Dijon inside, lid on, low 3 min a side: crisp crust, molten centre, no burn."
+from pathlib import Path
+
+RECIPE = "Mayo outside, cheddar+Gruyère+Dijon inside, lid on, low 3 min a side: crisp crust, molten centre, no burn."
 
 
 def main() -> None:
-    print(TEXT)
+    print(RECIPE, flush=True)
     try:
-        os.makedirs("/output", exist_ok=True)
-        with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-            fh.write(TEXT + "\n")
+        out = Path("/output/entry.txt")
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(RECIPE + "\n", encoding="utf-8")
     except OSError:
-        pass
+        pass  # stdout is the serving plate
 
 
 if __name__ == "__main__":
